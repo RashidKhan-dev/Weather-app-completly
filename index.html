@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ur">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mausam - Weather App</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+     <link rel="stylesheet" href="./style.css">
+
+</head>
+
+<body>
+    <div class="loader-overlay" id="loader">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">Mausam load ho raha hai...</div>
+    </div>
+    <div class="toast" id="toast">
+        <i class="fas fa-exclamation-circle"></i>
+        <span id="toastMsg">Kuch galat ho gaya</span>
+    </div>
+    <div class="bg-layer">
+        <div class="bg-gradient" id="bgGradient"></div>
+    </div>
+    <div class="particles" id="particles"></div>
+    <div class="rain-container" id="rainContainer"></div>
+    <div class="snow-container" id="snowContainer"></div>
+    <div class="lightning-overlay" id="lightningOverlay"></div>
+
+    <div class="app-container" id="appContainer" style="opacity:0;">
+
+        <div class="search-section">
+            <div class="search-box">
+                <i class="fas fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Shehar ka naam likho..." autocomplete="off"
+                    aria-label="Search city">
+                <button class="geo-btn" id="geoBtn" title="Meri location" aria-label="Use my location">
+                    <i class="fas fa-location-crosshairs"></i>
+                </button>
+                <button class="search-btn" id="searchBtn" aria-label="Search">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            <div class="suggestions" id="suggestions" role="listbox"></div>
+        </div>
+        <div class="quick-cities" id="quickCities">
+            <span class="quick-city" data-city="Karachi">Karachi</span>
+            <span class="quick-city" data-city="Lahore">Lahore</span>
+            <span class="quick-city" data-city="Islamabad">Islamabad</span>
+            <span class="quick-city" data-city="London">London</span>
+            <span class="quick-city" data-city="New York">New York</span>
+            <span class="quick-city" data-city="Tokyo">Tokyo</span>
+            <span class="quick-city" data-city="Dubai">Dubai</span>
+            <span class="quick-city" data-city="Paris">Paris</span>
+        </div>
+        <div class="location-header" id="locationHeader">
+            <div class="city-name" id="cityName">--</div>
+            <div class="date-time" id="dateTime"><i class="far fa-clock"></i> --</div>
+        </div>
+        <div class="main-weather" id="mainWeather">
+            <div class="weather-icon-main" id="weatherIconMain"></div>
+            <div class="temp-display" id="tempDisplay">--<span class="degree">&deg;C</span></div>
+            <div class="weather-desc" id="weatherDesc">--</div>
+            <div class="temp-range" id="tempRange">
+                <span><i class="fas fa-arrow-up"></i> <span class="hi">--</span>&deg;</span>
+                <span><i class="fas fa-arrow-down"></i> <span class="lo">--</span>&deg;</span>
+            </div>
+        </div>
+        <div class="details-grid" id="detailsGrid">
+            <div class="detail-card">
+                <div class="label"><i class="fas fa-temperature-half"></i> Mehsoos</div>
+                <div class="value" id="feelsLike">--&deg;</div>
+                <div class="sub" id="feelsDesc">--</div>
+            </div>
+            <div class="detail-card">
+                <div class="label"><i class="fas fa-droplet"></i> Nammiyat</div>
+                <div class="value" id="humidity">--%</div>
+                <div class="humidity-bar">
+                    <div class="humidity-fill" id="humidityBar" style="width:0%"></div>
+                </div>
+            </div>
+            <div class="detail-card">
+                <div class="label"><i class="fas fa-wind"></i> Hawa</div>
+                <div class="value" id="windSpeed">-- km/h</div>
+                <div class="wind-compass">
+                    <div class="wind-arrow" id="windArrow"></div>
+                </div>
+            </div>
+            <div class="detail-card">
+                <div class="label"><i class="fas fa-gauge-high"></i> Dabao</div>
+                <div class="value" id="pressure">-- hPa</div>
+                <div class="sub" id="pressureDesc">--</div>
+            </div>
+            <div class="detail-card">
+                <div class="label"><i class="fas fa-sun"></i> Suraj</div>
+                <div class="value" id="sunrise" style="font-size:18px;">--:--</div>
+                <div class="sun-progress">
+                    <div class="sun-progress-fill" id="sunProgress" style="width:0%"></div>
+                </div>
+                <div class="sun-times"><span id="sunriseTime">--:--</span><span id="sunsetTime">--:--</span></div>
+            </div>
+            <div class="detail-card">
+                <div class="label"><i class="fas fa-eye"></i> Nazar</div>
+                <div class="value" id="visibility">-- km</div>
+                <div class="sub" id="visDesc">--</div>
+            </div>
+        </div>
+        <div class="hourly-section">
+            <div class="section-title">Aaj Ghante Ghante</div>
+            <div class="hourly-scroll" id="hourlyScroll"></div>
+        </div>
+        <div class="daily-section">
+            <div class="section-title">Agle 7 Din</div>
+            <div class="daily-list" id="dailyList"></div>
+        </div>
+
+        <div class="app-footer">MAUSAM &mdash; Open-Meteo API</div>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+
+</html>
